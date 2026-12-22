@@ -1,0 +1,12 @@
+{
+  "name": "creator-kit",
+  "interface": { "displayName": "Creator Kit" },
+  "plugins": [
+    {
+      "name": "creator-kit",
+      "source": { "source": "url", "url": "https://github.com/integrationcentral/creator-kit.git", "ref": "main" },
+      "policy": { "installation": "AVAILABLE", "authentication": "ON_INSTALL" },
+      "category": "Productivity"
+    }
+  ]
+}

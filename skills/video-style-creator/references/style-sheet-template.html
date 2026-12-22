@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="video-style-status" content="template">
+<meta name="video-style-owner" content="">
+<title>Video Style Sheet</title>
+<!--
+  Starting point for the Step 7 style sheet.
+  - Replace every value in the CSS tokens, the JSON blocks, and the spec tables.
+  - Put still frames in the brand folder (exports/style-sheet/) and link them with
+    relative paths from where this file is opened, or embed small JPEG stills as
+    data URIs. Never embed video, logo files, or fonts in the packaged copy.
+  - Keep script#caption-contrast-pairs in step with the CSS tokens.
+    scripts/check_contrast.py --preview checks every pair declared there.
+-->
+<style>
+  :root{
+    --caption-text:#FFFFFF;
+    --caption-box:#1F3A2E;
+    --caption-emphasis:#F2C14E;
+    --title-text:#1F3A2E;
+    --title-bg:#F7F1E3;
+    --page-ink:#1B1B1B;
+    --page-muted:#6B6B6B;
+    --page-line:#E5E1D8;
+    --page-bg:#FFFFFF;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--page-bg);color:var(--page-ink);font:15px/1.55 -apple-system,"Helvetica Neue",Arial,sans-serif}
+  header,section{max-width:1100px;margin:0 auto;padding:36px 28px}
+  header{border-bottom:1px solid var(--page-line)}
+  h1{font-size:30px;margin:0 0 4px}
+  h2{font-size:20px;margin:0 0 14px}
+  .muted{color:var(--page-muted)}
+  .status{display:inline-block;font-size:12px;letter-spacing:1px;text-transform:uppercase;border:1px solid var(--page-line);border-radius:99px;padding:3px 10px;margin-top:10px}
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:22px}
+  figure{margin:0}
+  .frame{position:relative;background:#2A2A2A;border-radius:8px;overflow:hidden}
+  .frame.v{aspect-ratio:9/16;max-width:300px}
+  .frame.h{aspect-ratio:16/9}
+  .frame img{width:100%;height:100%;object-fit:cover;display:block}
+  /* Drawn-over app buttons and YouTube end-screen area, for the shape check */
+  .ui-right{position:absolute;right:0;top:45%;width:14%;height:40%;background:rgba(255,0,80,.22);outline:1px dashed rgba(255,0,80,.8)}
+  .ui-bottom{position:absolute;left:0;right:0;bottom:0;height:16%;background:rgba(255,0,80,.22);outline:1px dashed rgba(255,0,80,.8)}
+  .endscreen{position:absolute;right:4%;top:18%;width:42%;height:64%;background:rgba(0,120,255,.18);outline:1px dashed rgba(0,120,255,.8)}
+  /* Caption mock, used only when no rendered still is available */
+  .cap{position:absolute;left:50%;transform:translateX(-50%);top:68%;background:var(--caption-box);color:var(--caption-text);font-weight:700;padding:.2em .5em;border-radius:6px;font-size:clamp(14px,2.4vw,22px);white-space:nowrap}
+  .cap b{color:var(--caption-emphasis)}
+  figcaption{font-size:13px;margin-top:8px}
+  table{width:100%;border-collapse:collapse;font-size:14px}
+  th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--page-line);vertical-align:top}
+  th{font-weight:600;width:30%}
+  .swatch{display:inline-block;width:14px;height:14px;border-radius:3px;vertical-align:-2px;margin-right:6px;border:1px solid var(--page-line)}
+  .legend span{display:inline-block;margin-right:16px;font-size:13px}
+  @media (max-width:600px){header,section{padding:24px 16px}}
+</style>
+</head>
+<body>
+
+<header>
+  <h1>[Person or business] video style</h1>
+  <div class="muted">Version 1.0 · [date] · Brand folder: [path]</div>
+  <div class="status">Draft for approval</div>
+</header>
+
+<section>
+  <h2>Captions</h2>
+  <div class="grid">
+    <figure>
+      <div class="frame v">
+        <!-- <img src="exports/style-sheet/captions-vertical.jpg" alt="Vertical frame with approved captions"> -->
+        <div class="cap">Start with <b>one</b> clip</div>
+        <div class="ui-right"></div><div class="ui-bottom"></div>
+      </div>
+      <figcaption>Vertical · two-to-three-word chunks · 5% of frame height · 68% down</figcaption>
+    </figure>
+    <figure>
+      <div class="frame h">
+        <!-- <img src="exports/style-sheet/captions-horizontal.jpg" alt="Horizontal frame with approved captions"> -->
+        <div class="cap" style="top:82%">Start with one clip of your own</div>
+      </div>
+      <figcaption>Horizontal · full-line subtitles · 4% of frame height · bottom</figcaption>
+    </figure>
+  </div>
+  <p class="legend muted" style="margin-top:14px"><span>Pink dashed: app buttons</span><span>Blue dashed: YouTube end-screen area</span></p>
+  <table>
+    <tr><th>Font</th><td>[Caption font], fallback [font] ([tested / customer-confirmed / provisional])</td></tr>
+    <tr><th>Colors</th><td><span class="swatch" style="background:var(--caption-text)"></span>Text [hex] · <span class="swatch" style="background:var(--caption-box)"></span>Box [hex] · <span class="swatch" style="background:var(--caption-emphasis)"></span>Emphasis [hex]</td></tr>
+    <tr><th>Case, lines, words at once</th><td>[values]</td></tr>
+    <tr><th>Alternatives, in order</th><td>[values]</td></tr>
+    <tr><th>Banned</th><td>[values]</td></tr>
+  </table>
+</section>
+
+<section>
+  <h2>Logo</h2>
+  <div class="grid">
+    <figure>
+      <div class="frame h">
+        <!-- <img src="exports/style-sheet/logo-horizontal.jpg" alt="Horizontal frame with corner logo"> -->
+        <div class="endscreen"></div>
+      </div>
+      <figcaption>Horizontal · [corner], [size]% of frame width, [opacity]% · end-screen area kept clear</figcaption>
+    </figure>
+    <figure>
+      <div class="frame v">
+        <!-- <img src="exports/style-sheet/logo-vertical.jpg" alt="Vertical frame logo treatment"> -->
+        <div class="ui-right"></div><div class="ui-bottom"></div>
+      </div>
+      <figcaption>Vertical · [none / size and corner]</figcaption>
+    </figure>
+  </div>
+  <table>
+    <tr><th>Files</th><td>[brand-assets/logo-dark.png → use] · [brand-assets/logo-light.png → use]</td></tr>
+    <tr><th>Logo moment</th><td>[none / open / close], [seconds], [file]</td></tr>
+    <tr><th>YouTube channel watermark</th><td>[on / off in YouTube Studio]</td></tr>
+  </table>
+</section>
+
+<section>
+  <h2>On-screen text and graphics</h2>
+  <div class="grid">
+    <figure><div class="frame h"><!-- name label still --></div><figcaption>Name label · [font, size, colors, position, seconds]</figcaption></figure>
+    <figure><div class="frame h"><!-- title card still --></div><figcaption>Title card · [values]</figcaption></figure>
+    <figure><div class="frame h"><!-- end card still --></div><figcaption>End card · [values]</figcaption></figure>
+  </div>
+</section>
+
+<section>
+  <h2>Style kit</h2>
+  <table>
+    <tr><th>Motion feel</th><td>[default] · alternatives: [ ] · banned: [ ]</td></tr>
+    <tr><th>Pace feel</th><td>[default; shorts vs long]</td></tr>
+    <tr><th>Transitions</th><td>[default] · alternatives: [ ] · banned: [ ]</td></tr>
+    <tr><th>Color look</th><td>[default]</td></tr>
+    <tr><th>Sound feel</th><td>[music, sound accents, logo sound]</td></tr>
+    <tr><th>Opens and closes</th><td>[first second, last seconds]</td></tr>
+    <tr><th>Custom treatments</th><td>[name: spec]</td></tr>
+  </table>
+  <figure style="margin-top:20px">
+    <div class="frame h" style="max-width:520px"><!-- color look: as filmed vs approved, same frame --></div>
+    <figcaption>Color look · same frame, as filmed beside approved</figcaption>
+  </figure>
+</section>
+
+<section>
+  <h2>Sample clips</h2>
+  <p class="muted">Kept in the brand folder, not in the skill package.</p>
+  <ul>
+    <li>Vertical: [exports/style-sample-vertical.mp4]</li>
+    <li>Horizontal: [exports/style-sample-horizontal.mp4]</li>
+  </ul>
+</section>
+
+<script type="application/json" id="caption-contrast-pairs">
+[
+  {"name":"Caption text on caption box","foreground":"caption-text","background":"caption-box","minimum":4.5},
+  {"name":"Emphasis word on caption box","foreground":"caption-emphasis","background":"caption-box","minimum":4.5},
+  {"name":"Title text on title background","foreground":"title-text","background":"title-bg","minimum":4.5}
+]
+</script>
+</body>
+</html>

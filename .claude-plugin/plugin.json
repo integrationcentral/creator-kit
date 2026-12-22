@@ -1,0 +1,6 @@
+{
+  "name": "creator-kit",
+  "version": "0.1.0",
+  "description": "Setup skills for creators: one sentence sets up video and podcast editing on a Mac, checks it, and proves it with a captioned test clip. Includes Video Style Creator.",
+  "author": { "name": "Integration Central", "url": "https://github.com/integrationcentral" }
+}

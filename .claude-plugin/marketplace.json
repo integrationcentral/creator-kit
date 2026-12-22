@@ -1,0 +1,9 @@
+{
+  "$schema": "https://anthropic.com/claude-code/marketplace.schema.json",
+  "name": "creator-kit",
+  "description": "Setup skills for creators: one sentence sets up video and podcast editing on a Mac, checks it, and proves it with a captioned test clip. Includes Video Style Creator.",
+  "owner": { "name": "Integration Central", "url": "https://github.com/integrationcentral" },
+  "plugins": [
+    { "name": "creator-kit", "description": "Setup skills for creators: one sentence sets up video and podcast editing on a Mac, checks it, and proves it with a captioned test clip. Includes Video Style Creator.", "source": "./", "category": "productivity" }
+  ]
+}

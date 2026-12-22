@@ -1,0 +1,25 @@
+{
+  "name": "creator-kit",
+  "version": "0.1.0",
+  "description": "Setup skills for creators: one sentence sets up video and podcast editing on a Mac, checks it, and proves it with a captioned test clip. Includes Video Style Creator.",
+  "author": { "name": "Integration Central", "url": "https://github.com/integrationcentral" },
+  "homepage": "https://github.com/integrationcentral/creator-kit",
+  "repository": "https://github.com/integrationcentral/creator-kit",
+  "license": "MIT",
+  "keywords": ["video", "podcast", "ffmpeg", "captions", "setup"],
+  "skills": "./skills/",
+  "interface": {
+    "displayName": "Creator Kit",
+    "shortDescription": "Set up video and podcast editing in one sentence",
+    "longDescription": "Setup skills for creators: one sentence sets up video and podcast editing on a Mac, checks it, and proves it with a captioned test clip. Includes Video Style Creator.",
+    "developerName": "Integration Central",
+    "category": "Productivity",
+    "capabilities": ["Instructions"],
+    "websiteURL": "https://github.com/integrationcentral/creator-kit",
+    "defaultPrompt": [
+      "Set up my video editing tools.",
+      "Check my video editing setup and fix what is missing.",
+      "Help me create my video style."
+    ]
+  }
+}
